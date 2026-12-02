@@ -36,8 +36,6 @@ a { color: #111; }
   color: #111;
 }
 
-#logo svg { width: 48px; height: 48px; display: block; }
-
 #logo .wordmark {
   font-size: 28px;
   font-weight: 700;
@@ -47,15 +45,6 @@ a { color: #111; }
 }
 
 #logo .wordmark span { font-weight: 300; }
-
-#logo .wordmark sup {
-  font-size: 0.5em;
-  font-weight: 300;
-  letter-spacing: 0;
-  vertical-align: top;
-  position: relative;
-  top: -0.1em;
-}
 
 #header p { margin: 10px 0 0; font-size: 13px; color: #666; }
 
@@ -94,28 +83,11 @@ h2 {
 .empty { color: #777; font-size: 14px; }
 
 /* home */
-.intro { max-width: 720px; margin-bottom: 40px; }
-.intro p { margin: 0 0 12px; }
-.section { margin-bottom: 36px; }
-
-.row {
-  display: flex;
-  gap: 20px;
-  padding: 10px 0;
-  border-bottom: 1px solid #dcd9d0;
-  font-size: 14px;
-}
-
-.row .when { width: 110px; flex-shrink: 0; color: #777; }
-.row a { text-decoration: none; }
-.row a:hover { text-decoration: underline; }
-
-.more {
-  display: inline-block;
-  margin-top: 10px;
-  font-size: 12px;
-  letter-spacing: 0.08em;
-  text-transform: uppercase;
+.hello {
+  text-align: center;
+  font-size: 44px;
+  font-weight: 300;
+  margin: 90px 0 60px;
 }
 
 /* articles */
@@ -130,7 +102,7 @@ h2 {
 .entry h3 { margin: 2px 0 8px; font-size: 18px; font-weight: 600; }
 .entry p { margin: 0 0 12px; }
 
-/* 13F table */
+/* reports table */
 .table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
 
@@ -170,7 +142,5 @@ td {
 @media (max-width: 600px) {
   #wrap { padding: 20px 18px; }
   #nav { gap: 18px; }
-  #logo svg { width: 38px; height: 38px; }
   #logo .wordmark { font-size: 22px; }
-  .row { flex-direction: column; gap: 0; }
 }
