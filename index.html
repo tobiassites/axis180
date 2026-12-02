@@ -18,7 +18,6 @@ body {
   font-size: 15px;
   line-height: 1.6;
   color: #1a1a1a;
-  background: #f4f2ec;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -92,9 +91,9 @@ a { color: #111; }
 #nav a:hover { color: #111; }
 #nav a.active { color: #111; border-bottom-color: #111; }
 
-/* views */
-.view { display: none; }
-.view.active { display: block; }
+/* pages: only hidden when JavaScript is running, so content never disappears */
+.js .page { display: none; }
+.js .page.active { display: block; }
 
 h2 {
   font-size: 13px;
@@ -107,11 +106,11 @@ h2 {
 .empty { color: #777; font-size: 14px; }
 
 /* home */
-.home-intro { max-width: 720px; margin-bottom: 40px; }
-.home-intro p { margin: 0 0 12px; }
-.home-section { margin-bottom: 36px; }
+.intro { max-width: 720px; margin-bottom: 40px; }
+.intro p { margin: 0 0 12px; }
+.section { margin-bottom: 36px; }
 
-.home-row {
+.row {
   display: flex;
   gap: 20px;
   padding: 10px 0;
@@ -119,9 +118,9 @@ h2 {
   font-size: 14px;
 }
 
-.home-row .when { width: 110px; flex-shrink: 0; color: #777; }
-.home-row a { text-decoration: none; cursor: pointer; }
-.home-row a:hover { text-decoration: underline; }
+.row .when { width: 110px; flex-shrink: 0; color: #777; }
+.row a { text-decoration: none; }
+.row a:hover { text-decoration: underline; }
 
 .more {
   display: inline-block;
@@ -136,18 +135,15 @@ h2 {
   padding: 0 0 22px;
   margin: 0 0 22px;
   border-bottom: 1px solid #dcd9d0;
+  max-width: 820px;
 }
 
 .entry-date { font-size: 12px; color: #777; letter-spacing: 0.05em; }
-.entry h3 { margin: 2px 0 8px; font-size: 17px; font-weight: 600; }
-.entry h3 a { text-decoration: none; cursor: pointer; }
-.entry h3 a:hover { text-decoration: underline; }
-.entry-body { display: none; }
-.entry.open .entry-body { display: block; }
-.entry.open .entry-excerpt { display: none; }
+.entry h3 { margin: 2px 0 8px; font-size: 18px; font-weight: 600; }
 .entry p { margin: 0 0 12px; }
 
 /* 13F table */
+.table-wrap { overflow-x: auto; }
 table { width: 100%; border-collapse: collapse; font-size: 14px; }
 
 th {
@@ -167,8 +163,6 @@ td {
   vertical-align: top;
 }
 
-.table-wrap { overflow-x: auto; }
-
 /* about */
 .about-text { max-width: 720px; }
 
@@ -187,7 +181,7 @@ td {
   #nav { gap: 18px; }
   #logo svg { width: 38px; height: 38px; }
   #logo .wordmark { font-size: 22px; }
-  .home-row { flex-direction: column; gap: 0; }
+  .row { flex-direction: column; gap: 0; }
 }
 </style>
 </head>
@@ -196,7 +190,7 @@ td {
 <div id="wrap">
 
   <div id="header">
-    <a id="logo" href="#home" aria-label="AXIS180 home">
+    <a id="logo" href="#home" data-page="home" aria-label="AXIS180 home">
       <svg viewBox="0 0 48 48" fill="none" stroke="currentColor"
            stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M24 3 V45" stroke-width="1.5" stroke-dasharray="3 3"/>
@@ -211,46 +205,74 @@ td {
   </div>
 
   <div id="nav">
-    <a href="#home" data-view="home">Home</a>
-    <a href="#articles" data-view="articles">Articles</a>
-    <a href="#13f" data-view="13f">13F Reports</a>
-    <a href="#about" data-view="about">About</a>
+    <a href="#home" data-page="home">Home</a>
+    <a href="#articles" data-page="articles">Articles</a>
+    <a href="#13f" data-page="13f">13F Reports</a>
+    <a href="#about" data-page="about">About</a>
   </div>
 
-  <!-- HOME -->
-  <div id="view-home" class="view">
-    <div class="home-intro">
+  <!-- ============ HOME PAGE ============ -->
+  <div class="page active" id="page-home" data-title="AXIS180">
+    <div class="intro">
       <p>Welcome to AXIS180. Notes on markets, positioning and the occasional reversal.</p>
       <p>Nothing here is financial advice.</p>
     </div>
 
-    <div class="home-section">
+    <div class="section">
       <h2>Latest Articles</h2>
-      <div id="home-articles"></div>
-      <a class="more" href="#articles">All articles →</a>
+      <div class="row">
+        <span class="when">2026-12-02</span>
+        <a href="#articles" data-page="articles">First article</a>
+      </div>
+      <a class="more" href="#articles" data-page="articles">All articles →</a>
     </div>
 
-    <div class="home-section">
+    <div class="section">
       <h2>Latest 13F</h2>
-      <div id="home-reports"></div>
-      <a class="more" href="#13f">All reports →</a>
+      <p class="empty">No filings added yet.</p>
+      <a class="more" href="#13f" data-page="13f">All reports →</a>
     </div>
   </div>
 
-  <!-- ARTICLES -->
-  <div id="view-articles" class="view">
+  <!-- ============ ARTICLES PAGE ============ -->
+  <div class="page" id="page-articles" data-title="Articles — AXIS180">
     <h2>Articles</h2>
-    <div id="articles-list"></div>
+
+    <!-- To add an article, copy one <div class="entry"> block and paste it at the TOP of this list -->
+    <div class="entry">
+      <div class="entry-date">2026-12-02</div>
+      <h3>First article</h3>
+      <p>This is where the articles start.</p>
+      <p>Write as many paragraphs as you like. Each one goes in its own p tag.</p>
+    </div>
   </div>
 
-  <!-- 13F REPORTS -->
-  <div id="view-13f" class="view">
+  <!-- ============ 13F REPORTS PAGE ============ -->
+  <div class="page" id="page-13f" data-title="13F Reports — AXIS180">
     <h2>13F Reports</h2>
-    <div id="reports-list"></div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr><th>Quarter</th><th>Filed</th><th>Notes</th><th>Filing</th></tr>
+        </thead>
+        <tbody>
+          <!-- To add a report, copy this row and paste it at the TOP of the list:
+          <tr>
+            <td>Q3 2026</td>
+            <td>2026-11-14</td>
+            <td>Short summary of the quarter.</td>
+            <td><a href="PASTE-SEC-EDGAR-LINK-HERE" target="_blank" rel="noopener">View</a></td>
+          </tr>
+          -->
+          <tr><td colspan="4" class="empty">No filings added yet.</td></tr>
+        </tbody>
+      </table>
+    </div>
   </div>
 
-  <!-- ABOUT -->
-  <div id="view-about" class="view">
+  <!-- ============ ABOUT PAGE ============ -->
+  <div class="page" id="page-about" data-title="About — AXIS180">
     <h2>About</h2>
     <div class="about-text">
       <p>none of the information you will read is financial advice, nor advice of any kind.</p>
@@ -265,53 +287,28 @@ td {
 </div>
 
 <script>
+document.documentElement.classList.add("js");
 
-/* EDIT YOUR CONTENT HERE. Add new entries to the top of each list. */
+function showPage(name) {
+  var page = document.getElementById("page-" + name);
+  if (!page) { name = "home"; page = document.getElementById("page-home"); }
 
-const articles = [
-  {
-    date: "2026-12-02",
-    title: "First article",
-    content: "This is where the articles start.\n\nWrite as many paragraphs as you like. Leave a blank line between them."
+  var pages = document.querySelectorAll(".page");
+  for (var i = 0; i < pages.length; i++) pages[i].classList.remove("active");
+  page.classList.add("active");
+
+  var tabs = document.querySelectorAll("#nav a");
+  for (var j = 0; j < tabs.length; j++) {
+    tabs[j].classList.toggle("active", tabs[j].getAttribute("data-page") === name);
   }
-];
 
-const reports = [
-  // {
-  //   quarter: "Q3 2026",
-  //   filed: "2026-11-14",
-  //   link: "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=XXXXXXXXXX&type=13F",
-  //   notes: "Short summary of the quarter."
-  // }
-];
-
-/* ===== RENDER ===== */
-
-function escapeHTML(str) {
-  return String(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
+  document.title = page.getAttribute("data-title");
+  window.scrollTo(0, 0);
 }
 
-function renderHome() {
-  const a = document.getElementById("home-articles");
-  const r = document.getElementById("home-reports");
-
-  a.innerHTML = articles.length === 0
-    ? '<p class="empty">No articles yet.</p>'
-    : articles.slice(0, 3).map((e, i) => `
-        <div class="home-row">
-          <span class="when">${escapeHTML(e.date)}</span>
-          <a onclick="openArticle(${i})">${escapeHTML(e.title)}</a>
-        </div>`).join("");
-
-  r.innerHTML = reports.length === 0
-    ? '<p class="empty">No filings added yet.</p>'
-    : reports.slice(0, 1).map(x => `
-        <div class="home-row">
-          <span class="when">${escapeHTML(x.quarter)}</span>
-          <span>${x.link
-            ? `<a href="${escapeHTML(x.link)}" target="_blank" rel="noopener">View filing</a>`
-            : escapeHTML(x.notes ||
+/* every link with a data-page switches page when clicked */
+document.addEventListener("click", function (e) {
+  var link = e.target.closest("a[data-page]");
+  if (!link) return;
+  e.preventDefault();
+  var
