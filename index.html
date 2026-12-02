@@ -10,14 +10,15 @@ html, body {
   margin: 0;
   padding: 0;
   width: 100%;
+  background: #f4f2ec;
 }
 
 body {
   font-family: "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-size: 15px;
   line-height: 1.6;
-  color: #111;
-  background: #fff;
+  color: #1a1a1a;
+  background: #f4f2ec;
   -webkit-font-smoothing: antialiased;
 }
 
@@ -47,8 +48,8 @@ a {
 }
 
 #logo svg {
-  width: 44px;
-  height: 44px;
+  width: 48px;
+  height: 48px;
   display: block;
 }
 
@@ -57,11 +58,20 @@ a {
   font-weight: 700;
   letter-spacing: 0.22em;
   line-height: 1;
-  margin-right: -0.22em; /* offsets trailing letter-spacing so it stays centred */
+  margin-right: -0.22em;
 }
 
 #logo .wordmark span {
   font-weight: 300;
+}
+
+#logo .wordmark sup {
+  font-size: 0.5em;
+  font-weight: 300;
+  letter-spacing: 0;
+  vertical-align: top;
+  position: relative;
+  top: -0.1em;
 }
 
 #header p {
@@ -74,10 +84,11 @@ a {
 #nav {
   display: flex;
   justify-content: center;
+  flex-wrap: wrap;
   gap: 32px;
   margin: 0 0 32px;
   padding: 12px 0;
-  border-bottom: 1px solid #ddd;
+  border-bottom: 1px solid #d4d1c8;
   font-size: 13px;
   letter-spacing: 0.08em;
   text-transform: uppercase;
@@ -121,11 +132,56 @@ h2 {
   font-size: 14px;
 }
 
+/* home */
+.home-intro {
+  max-width: 720px;
+  margin-bottom: 40px;
+}
+
+.home-intro p {
+  margin: 0 0 12px;
+}
+
+.home-section {
+  margin-bottom: 36px;
+}
+
+.home-row {
+  display: flex;
+  gap: 20px;
+  padding: 10px 0;
+  border-bottom: 1px solid #dcd9d0;
+  font-size: 14px;
+}
+
+.home-row .when {
+  width: 110px;
+  flex-shrink: 0;
+  color: #777;
+}
+
+.home-row a {
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.home-row a:hover {
+  text-decoration: underline;
+}
+
+.more {
+  display: inline-block;
+  margin-top: 10px;
+  font-size: 12px;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
 /* articles */
 .entry {
   padding: 0 0 22px;
   margin: 0 0 22px;
-  border-bottom: 1px solid #e5e5e5;
+  border-bottom: 1px solid #dcd9d0;
 }
 
 .entry-date {
@@ -185,203 +241,9 @@ th {
 
 td {
   padding: 12px 12px 12px 0;
-  border-bottom: 1px solid #e5e5e5;
+  border-bottom: 1px solid #dcd9d0;
   vertical-align: top;
 }
 
 .table-wrap {
-  overflow-x: auto;
-}
-
-/* about */
-.about-text {
-  max-width: 720px;
-}
-
-/* footer */
-#footer {
-  margin-top: 56px;
-  padding-top: 12px;
-  border-top: 1px solid #111;
-  font-size: 12px;
-  color: #777;
-  text-align: center;
-}
-
-@media (max-width: 600px) {
-  #wrap { padding: 20px 18px; }
-  #nav { gap: 20px; }
-  #logo svg { width: 36px; height: 36px; }
-  #logo .wordmark { font-size: 22px; }
-}
-</style>
-</head>
-<body>
-
-<div id="wrap">
-
-  <div id="header">
-    <a id="logo" href="#articles" aria-label="AXIS180">
-      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"
-           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
-        <!-- axes -->
-        <path d="M7 5 V41 H43"/>
-        <!-- rising line -->
-        <path d="M13 33 L23 22 L29 28 L41 11"/>
-        <!-- arrowhead -->
-        <path d="M32 10 H41 V19"/>
-      </svg>
-      <span class="wordmark">AXIS<span>180</span></span>
-    </a>
-    <p>just a personal site for my thoughts. thought it would be a fun project.</p>
-  </div>
-
-  <div id="nav">
-    <a href="#articles" data-view="articles">Articles</a>
-    <a href="#13f" data-view="13f">13F Reports</a>
-    <a href="#about" data-view="about">About</a>
-  </div>
-
-  <!-- ARTICLES -->
-  <div id="view-articles" class="view">
-    <h2>Articles</h2>
-    <div id="articles-list"></div>
-  </div>
-
-  <!-- 13F REPORTS -->
-  <div id="view-13f" class="view">
-    <h2>13F Reports</h2>
-    <div id="reports-list"></div>
-  </div>
-
-  <!-- ABOUT -->
-  <div id="view-about" class="view">
-    <h2>About</h2>
-    <div class="about-text">
-      <p>none of the information you will read is financial advice, nor advice of any kind.</p>
-      <p>read at your own pleasure.</p>
-    </div>
-  </div>
-
-  <div id="footer">
-    AXIS180 — © 2026
-  </div>
-
-</div>
-
-<script>
-
-/* =====================================================
-   EDIT YOUR CONTENT HERE
-   Add new entries to the top of each list, save, and
-   commit to GitHub. Separate paragraphs with a blank line.
-   ===================================================== */
-
-const articles = [
-  {
-    date: "2026-12-02",
-    title: "First article",
-    content: "This is where the articles start.\n\nWrite as many paragraphs as you like. Leave a blank line between them."
-  }
-];
-
-const reports = [
-  // {
-  //   quarter: "Q3 2026",
-  //   filed: "2026-11-14",
-  //   link: "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=XXXXXXXXXX&type=13F",
-  //   notes: "Short summary of the quarter."
-  // }
-];
-
-/* ===== RENDER ===== */
-
-function escapeHTML(str) {
-  return String(str)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;");
-}
-
-function renderArticles() {
-  const list = document.getElementById("articles-list");
-
-  if (articles.length === 0) {
-    list.innerHTML = '<p class="empty">No articles yet.</p>';
-    return;
-  }
-
-  list.innerHTML = articles.map((e, i) => {
-    const paras = e.content.split("\n\n").map(t => "<p>" + escapeHTML(t) + "</p>");
-    const excerpt = escapeHTML(e.content.split("\n\n")[0]);
-    return `
-      <div class="entry" id="entry-${i}">
-        <div class="entry-date">${escapeHTML(e.date)}</div>
-        <h3><a onclick="toggleEntry(${i})">${escapeHTML(e.title)}</a></h3>
-        <p class="entry-excerpt">${excerpt}</p>
-        <div class="entry-body">${paras.join("")}</div>
-      </div>`;
-  }).join("");
-}
-
-function toggleEntry(i) {
-  document.getElementById("entry-" + i).classList.toggle("open");
-}
-
-function renderReports() {
-  const box = document.getElementById("reports-list");
-
-  if (reports.length === 0) {
-    box.innerHTML = '<p class="empty">No filings added yet.</p>';
-    return;
-  }
-
-  box.innerHTML = `
-    <div class="table-wrap">
-      <table>
-        <thead>
-          <tr><th>Quarter</th><th>Filed</th><th>Notes</th><th>Filing</th></tr>
-        </thead>
-        <tbody>
-          ${reports.map(r => `
-            <tr>
-              <td>${escapeHTML(r.quarter)}</td>
-              <td>${escapeHTML(r.filed)}</td>
-              <td>${escapeHTML(r.notes || "")}</td>
-              <td>${r.link ? `<a href="${escapeHTML(r.link)}" target="_blank" rel="noopener">View</a>` : ""}</td>
-            </tr>`).join("")}
-        </tbody>
-      </table>
-    </div>`;
-}
-
-/* ===== TABS ===== */
-
-function showView(name) {
-  if (!document.getElementById("view-" + name)) name = "articles";
-
-  document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
-  document.getElementById("view-" + name).classList.add("active");
-
-  document.querySelectorAll("#nav a").forEach(a => {
-    a.classList.toggle("active", a.dataset.view === name);
-  });
-
-  window.scrollTo(0, 0);
-}
-
-function route() {
-  showView(location.hash.replace("#", "") || "articles");
-}
-
-window.addEventListener("hashchange", route);
-
-renderArticles();
-renderReports();
-route();
-
-</script>
-
-</body>
-</html>
+  overflow-x:
