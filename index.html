@@ -28,9 +28,7 @@ body {
   padding: 32px 40px 24px;
 }
 
-a {
-  color: #111;
-}
+a { color: #111; }
 
 /* header (centred) */
 #header {
@@ -47,11 +45,7 @@ a {
   color: #111;
 }
 
-#logo svg {
-  width: 48px;
-  height: 48px;
-  display: block;
-}
+#logo svg { width: 48px; height: 48px; display: block; }
 
 #logo .wordmark {
   font-size: 28px;
@@ -61,9 +55,7 @@ a {
   margin-right: -0.22em;
 }
 
-#logo .wordmark span {
-  font-weight: 300;
-}
+#logo .wordmark span { font-weight: 300; }
 
 #logo .wordmark sup {
   font-size: 0.5em;
@@ -74,11 +66,7 @@ a {
   top: -0.1em;
 }
 
-#header p {
-  margin: 10px 0 0;
-  font-size: 13px;
-  color: #666;
-}
+#header p { margin: 10px 0 0; font-size: 13px; color: #666; }
 
 /* tabs (centred) */
 #nav {
@@ -101,23 +89,12 @@ a {
   border-bottom: 2px solid transparent;
 }
 
-#nav a:hover {
-  color: #111;
-}
-
-#nav a.active {
-  color: #111;
-  border-bottom-color: #111;
-}
+#nav a:hover { color: #111; }
+#nav a.active { color: #111; border-bottom-color: #111; }
 
 /* views */
-.view {
-  display: none;
-}
-
-.view.active {
-  display: block;
-}
+.view { display: none; }
+.view.active { display: block; }
 
 h2 {
   font-size: 13px;
@@ -127,24 +104,12 @@ h2 {
   margin: 0 0 20px;
 }
 
-.empty {
-  color: #777;
-  font-size: 14px;
-}
+.empty { color: #777; font-size: 14px; }
 
 /* home */
-.home-intro {
-  max-width: 720px;
-  margin-bottom: 40px;
-}
-
-.home-intro p {
-  margin: 0 0 12px;
-}
-
-.home-section {
-  margin-bottom: 36px;
-}
+.home-intro { max-width: 720px; margin-bottom: 40px; }
+.home-intro p { margin: 0 0 12px; }
+.home-section { margin-bottom: 36px; }
 
 .home-row {
   display: flex;
@@ -154,20 +119,9 @@ h2 {
   font-size: 14px;
 }
 
-.home-row .when {
-  width: 110px;
-  flex-shrink: 0;
-  color: #777;
-}
-
-.home-row a {
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.home-row a:hover {
-  text-decoration: underline;
-}
+.home-row .when { width: 110px; flex-shrink: 0; color: #777; }
+.home-row a { text-decoration: none; cursor: pointer; }
+.home-row a:hover { text-decoration: underline; }
 
 .more {
   display: inline-block;
@@ -184,49 +138,17 @@ h2 {
   border-bottom: 1px solid #dcd9d0;
 }
 
-.entry-date {
-  font-size: 12px;
-  color: #777;
-  letter-spacing: 0.05em;
-}
-
-.entry h3 {
-  margin: 2px 0 8px;
-  font-size: 17px;
-  font-weight: 600;
-}
-
-.entry h3 a {
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.entry h3 a:hover {
-  text-decoration: underline;
-}
-
-.entry-body {
-  display: none;
-}
-
-.entry.open .entry-body {
-  display: block;
-}
-
-.entry.open .entry-excerpt {
-  display: none;
-}
-
-.entry p {
-  margin: 0 0 12px;
-}
+.entry-date { font-size: 12px; color: #777; letter-spacing: 0.05em; }
+.entry h3 { margin: 2px 0 8px; font-size: 17px; font-weight: 600; }
+.entry h3 a { text-decoration: none; cursor: pointer; }
+.entry h3 a:hover { text-decoration: underline; }
+.entry-body { display: none; }
+.entry.open .entry-body { display: block; }
+.entry.open .entry-excerpt { display: none; }
+.entry p { margin: 0 0 12px; }
 
 /* 13F table */
-table {
-  width: 100%;
-  border-collapse: collapse;
-  font-size: 14px;
-}
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
 
 th {
   text-align: left;
@@ -245,5 +167,151 @@ td {
   vertical-align: top;
 }
 
-.table-wrap {
-  overflow-x:
+.table-wrap { overflow-x: auto; }
+
+/* about */
+.about-text { max-width: 720px; }
+
+/* footer */
+#footer {
+  margin-top: 56px;
+  padding-top: 12px;
+  border-top: 1px solid #111;
+  font-size: 12px;
+  color: #777;
+  text-align: center;
+}
+
+@media (max-width: 600px) {
+  #wrap { padding: 20px 18px; }
+  #nav { gap: 18px; }
+  #logo svg { width: 38px; height: 38px; }
+  #logo .wordmark { font-size: 22px; }
+  .home-row { flex-direction: column; gap: 0; }
+}
+</style>
+</head>
+<body>
+
+<div id="wrap">
+
+  <div id="header">
+    <a id="logo" href="#home" aria-label="AXIS180 home">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <path d="M24 3 V45" stroke-width="1.5" stroke-dasharray="3 3"/>
+        <path d="M3 45 H45" stroke-width="1.5"/>
+        <path d="M8 8 V21 A16 16 0 0 0 40 21 V8" stroke-width="3.5"/>
+        <path d="M33 15 L40 8 L47 15" stroke-width="3.5"/>
+        <path d="M8 27 V35" stroke-width="1.5"/>
+      </svg>
+      <span class="wordmark">AXIS<span>180</span><sup>°</sup></span>
+    </a>
+    <p>just a personal site for my thoughts. thought it would be a fun project.</p>
+  </div>
+
+  <div id="nav">
+    <a href="#home" data-view="home">Home</a>
+    <a href="#articles" data-view="articles">Articles</a>
+    <a href="#13f" data-view="13f">13F Reports</a>
+    <a href="#about" data-view="about">About</a>
+  </div>
+
+  <!-- HOME -->
+  <div id="view-home" class="view">
+    <div class="home-intro">
+      <p>Welcome to AXIS180. Notes on markets, positioning and the occasional reversal.</p>
+      <p>Nothing here is financial advice.</p>
+    </div>
+
+    <div class="home-section">
+      <h2>Latest Articles</h2>
+      <div id="home-articles"></div>
+      <a class="more" href="#articles">All articles →</a>
+    </div>
+
+    <div class="home-section">
+      <h2>Latest 13F</h2>
+      <div id="home-reports"></div>
+      <a class="more" href="#13f">All reports →</a>
+    </div>
+  </div>
+
+  <!-- ARTICLES -->
+  <div id="view-articles" class="view">
+    <h2>Articles</h2>
+    <div id="articles-list"></div>
+  </div>
+
+  <!-- 13F REPORTS -->
+  <div id="view-13f" class="view">
+    <h2>13F Reports</h2>
+    <div id="reports-list"></div>
+  </div>
+
+  <!-- ABOUT -->
+  <div id="view-about" class="view">
+    <h2>About</h2>
+    <div class="about-text">
+      <p>none of the information you will read is financial advice, nor advice of any kind.</p>
+      <p>read at your own pleasure.</p>
+    </div>
+  </div>
+
+  <div id="footer">
+    AXIS180 — © 2026
+  </div>
+
+</div>
+
+<script>
+
+/* EDIT YOUR CONTENT HERE. Add new entries to the top of each list. */
+
+const articles = [
+  {
+    date: "2026-12-02",
+    title: "First article",
+    content: "This is where the articles start.\n\nWrite as many paragraphs as you like. Leave a blank line between them."
+  }
+];
+
+const reports = [
+  // {
+  //   quarter: "Q3 2026",
+  //   filed: "2026-11-14",
+  //   link: "https://www.sec.gov/cgi-bin/browse-edgar?action=getcompany&CIK=XXXXXXXXXX&type=13F",
+  //   notes: "Short summary of the quarter."
+  // }
+];
+
+/* ===== RENDER ===== */
+
+function escapeHTML(str) {
+  return String(str)
+    .replace(/&/g, "&amp;")
+    .replace(/</g, "&lt;")
+    .replace(/>/g, "&gt;")
+    .replace(/"/g, "&quot;");
+}
+
+function renderHome() {
+  const a = document.getElementById("home-articles");
+  const r = document.getElementById("home-reports");
+
+  a.innerHTML = articles.length === 0
+    ? '<p class="empty">No articles yet.</p>'
+    : articles.slice(0, 3).map((e, i) => `
+        <div class="home-row">
+          <span class="when">${escapeHTML(e.date)}</span>
+          <a onclick="openArticle(${i})">${escapeHTML(e.title)}</a>
+        </div>`).join("");
+
+  r.innerHTML = reports.length === 0
+    ? '<p class="empty">No filings added yet.</p>'
+    : reports.slice(0, 1).map(x => `
+        <div class="home-row">
+          <span class="when">${escapeHTML(x.quarter)}</span>
+          <span>${x.link
+            ? `<a href="${escapeHTML(x.link)}" target="_blank" rel="noopener">View filing</a>`
+            : escapeHTML(x.notes ||
