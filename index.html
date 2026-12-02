@@ -1,3 +1,10 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AXIS180</title>
+
 <style>
 html, body {
   width: 100%;
@@ -14,21 +21,13 @@ body {
   -webkit-font-smoothing: antialiased;
 }
 
-/* Make containers span the full screen width */
-header, main, section, footer {
+/* full-width wrapper with side margins */
+#wrap {
   width: 100%;
   max-width: none;
   margin: 0;
-  padding-left: 24px;
-  padding-right: 24px;
+  padding: 20px 24px;
   box-sizing: border-box;
-}
-</style>
-
-#wrap {
-  max-width: 700px;
-  margin: 0 auto;
-  padding: 20px 12px;
 }
 
 a {
@@ -48,17 +47,17 @@ a:hover {
 
 #header h1 {
   margin: 0;
-  font-size: 22px;
+  font-size: 24px;
 }
 
 #header p {
   margin: 2px 0 0 0;
-  font-size: 13px;
+  font-size: 14px;
   color: #555;
 }
 
 #nav {
-  font-size: 13px;
+  font-size: 14px;
   margin-bottom: 18px;
   border-bottom: 1px solid #ccc;
   padding-bottom: 6px;
@@ -84,17 +83,17 @@ a:hover {
 
 .post-entry h2 {
   margin: 0 0 4px 0;
-  font-size: 17px;
+  font-size: 18px;
 }
 
 .post-meta {
-  font-size: 12px;
+  font-size: 13px;
   color: #666;
   margin-bottom: 6px;
 }
 
 .post-excerpt {
-  font-size: 15px;
+  font-size: 16px;
   line-height: 1.5;
 }
 
@@ -104,15 +103,13 @@ a:hover {
 }
 
 /* stock note */
-
 .stock-note {
-  font-size: 13px;
+  font-size: 14px;
   color: #333;
   margin-bottom: 10px;
 }
 
 /* comments */
-
 .comment-box {
   margin-top: 30px;
   border-top: 1px solid #ccc;
@@ -123,10 +120,11 @@ a:hover {
   width: 100%;
   height: 80px;
   font-family: inherit;
+  box-sizing: border-box;
 }
 
 .comment {
-  font-size: 13px;
+  font-size: 14px;
   margin: 8px 0;
   border-bottom: 1px dotted #ddd;
   padding-bottom: 6px;
@@ -136,7 +134,7 @@ a:hover {
   margin-top: 40px;
   padding-top: 8px;
   border-top: 1px solid #000;
-  font-size: 12px;
+  font-size: 13px;
   color: #666;
 }
 </style>
@@ -197,7 +195,7 @@ a:hover {
   <div class="post-entry">
 
     <div class="stock-note">
-  
+
     </div>
 
   </div>
@@ -298,148 +296,3 @@ function renderPosts() {
 
       <p class="post-excerpt">
         ${escapeHTML(p.excerpt)}
-      </p>
-
-    </div>
-
-  `).join('');
-}
-
-let currentPostId = null;
-let currentStockId = null;
-
-function openPost(i){
-
-  const p = posts[i];
-
-  currentPostId = i;
-
-  document.getElementById('d-title').textContent =
-    p.title;
-
-  document.getElementById('d-meta').textContent =
-    p.date + " — " +
-    p.category + " — " +
-    p.readtime + " min read";
-
-  document.getElementById('d-body').innerHTML =
-    p.content
-      .split('\n\n')
-      .map(t => "<p>" + escapeHTML(t) + "</p>")
-      .join('');
-
-  loadComments('post');
-
-  showView('post');
-}
-
-/* ===== STOCKS ===== */
-
-const stockContent = {
-
-  a: "<p></p>",
-  b: "<p></p>",
-  c: "<p></p>"
-
-};
-
-function openStock(letter){
-
-  currentStockId = letter;
-
-  document.getElementById('s-title').textContent =
-    "Stock " + letter.toUpperCase();
-
-  document.getElementById('s-body').innerHTML =
-    stockContent[letter];
-
-  loadComments('stock');
-
-  showView('stock-detail');
-}
-
-/* ===== COMMENTS ===== */
-
-function getCommentKey(type){
-
-  if(type === 'post')
-    return 'axis180-comments-post-' + currentPostId;
-
-  if(type === 'stock')
-    return 'axis180-comments-stock-' + currentStockId;
-}
-
-function loadComments(type){
-
-  const key = getCommentKey(type);
-
-  const data =
-    JSON.parse(localStorage.getItem(key) || "[]");
-
-  const box = document.getElementById(
-
-    type === 'post'
-      ? 'comments-post'
-      : 'comments-stock'
-  );
-
-  box.innerHTML =
-    data.map(c =>
-      `<div class="comment">${escapeHTML(c)}</div>`
-    ).join('');
-}
-
-function addComment(type){
-
-  const input = document.getElementById(
-
-    type === 'post'
-      ? 'comment-input-post'
-      : 'comment-input-stock'
-  );
-
-  if(!input.value.trim()) return;
-
-  const key = getCommentKey(type);
-
-  const data =
-    JSON.parse(localStorage.getItem(key) || "[]");
-
-  data.push(input.value.trim());
-
-  localStorage.setItem(
-    key,
-    JSON.stringify(data)
-  );
-
-  input.value = "";
-
-  loadComments(type);
-}
-
-/* ===== UTIL ===== */
-
-function showView(name){
-
-  document.querySelectorAll('.view')
-    .forEach(v => v.classList.remove('active'));
-
-  document.getElementById('view-' + name)
-    .classList.add('active');
-
-  window.scrollTo(0,0);
-}
-
-function escapeHTML(str){
-
-  return str
-    .replace(/</g,"&lt;")
-    .replace(/>/g,"&gt;");
-}
-
-window.onload = loadPosts;
-
-</script>
-
-</body>
-</html>
