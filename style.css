@@ -200,3 +200,73 @@ td {
     font-size: 22px;
   }
 }
+
+/* Background globe */
+body {
+  position: relative;
+  isolation: isolate;
+}
+
+body::before {
+  content: "";
+  position: fixed;
+  z-index: -1;
+  pointer-events: none;
+
+  width: 650px;
+  height: 650px;
+  right: -100px;
+  top: 15%;
+
+  border-radius: 50%;
+  opacity: 0.10;
+
+  background:
+    repeating-conic-gradient(
+      from 0deg,
+      transparent 0deg 14deg,
+      #777 14.2deg 14.5deg,
+      transparent 14.7deg 30deg
+    ),
+    repeating-radial-gradient(
+      ellipse at center,
+      transparent 0px 45px,
+      #777 46px 47px,
+      transparent 48px 75px
+    ),
+    radial-gradient(
+      circle at 35% 30%,
+      #ffffff,
+      #999 70%,
+      transparent 100%
+    );
+
+  box-shadow: inset -25px -10px 60px rgba(0,0,0,0.12);
+  -webkit-mask-image: radial-gradient(
+    circle,
+    black 50%,
+    transparent 72%
+  );
+  mask-image: radial-gradient(
+    circle,
+    black 50%,
+    transparent 72%
+  );
+}
+
+/* Keep page content above the globe */
+#wrap {
+  position: relative;
+  z-index: 1;
+}
+
+/* Smaller globe on mobile */
+@media (max-width: 600px) {
+  body::before {
+    width: 420px;
+    height: 420px;
+    right: -180px;
+    top: 25%;
+    opacity: 0.07;
+  }
+}
