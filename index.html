@@ -31,29 +31,50 @@ a {
   color: #111;
 }
 
-/* header */
+/* header (centred) */
 #header {
-  padding-bottom: 14px;
+  text-align: center;
+  padding-bottom: 18px;
   border-bottom: 1px solid #111;
 }
 
-#header h1 {
-  margin: 0;
-  font-size: 20px;
-  font-weight: 600;
-  letter-spacing: 0.18em;
+#logo {
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  text-decoration: none;
+  color: #111;
+}
+
+#logo svg {
+  width: 44px;
+  height: 44px;
+  display: block;
+}
+
+#logo .wordmark {
+  font-size: 28px;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  line-height: 1;
+  margin-right: -0.22em; /* offsets trailing letter-spacing so it stays centred */
+}
+
+#logo .wordmark span {
+  font-weight: 300;
 }
 
 #header p {
-  margin: 4px 0 0;
+  margin: 10px 0 0;
   font-size: 13px;
   color: #666;
 }
 
-/* tabs */
+/* tabs (centred) */
 #nav {
   display: flex;
-  gap: 28px;
+  justify-content: center;
+  gap: 32px;
   margin: 0 0 32px;
   padding: 12px 0;
   border-bottom: 1px solid #ddd;
@@ -100,7 +121,7 @@ h2 {
   font-size: 14px;
 }
 
-/* journal */
+/* articles */
 .entry {
   padding: 0 0 22px;
   margin: 0 0 22px;
@@ -184,11 +205,14 @@ td {
   border-top: 1px solid #111;
   font-size: 12px;
   color: #777;
+  text-align: center;
 }
 
 @media (max-width: 600px) {
   #wrap { padding: 20px 18px; }
-  #nav { gap: 18px; }
+  #nav { gap: 20px; }
+  #logo svg { width: 36px; height: 36px; }
+  #logo .wordmark { font-size: 22px; }
 }
 </style>
 </head>
@@ -197,20 +221,31 @@ td {
 <div id="wrap">
 
   <div id="header">
-    <h1>AXIS180</h1>
+    <a id="logo" href="#articles" aria-label="AXIS180">
+      <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="3"
+           stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+        <!-- axes -->
+        <path d="M7 5 V41 H43"/>
+        <!-- rising line -->
+        <path d="M13 33 L23 22 L29 28 L41 11"/>
+        <!-- arrowhead -->
+        <path d="M32 10 H41 V19"/>
+      </svg>
+      <span class="wordmark">AXIS<span>180</span></span>
+    </a>
     <p>just a personal site for my thoughts. thought it would be a fun project.</p>
   </div>
 
   <div id="nav">
-    <a href="#journal" data-view="journal">Journal</a>
+    <a href="#articles" data-view="articles">Articles</a>
     <a href="#13f" data-view="13f">13F Reports</a>
     <a href="#about" data-view="about">About</a>
   </div>
 
-  <!-- JOURNAL -->
-  <div id="view-journal" class="view">
-    <h2>Journal</h2>
-    <div id="journal-list"></div>
+  <!-- ARTICLES -->
+  <div id="view-articles" class="view">
+    <h2>Articles</h2>
+    <div id="articles-list"></div>
   </div>
 
   <!-- 13F REPORTS -->
@@ -242,11 +277,11 @@ td {
    commit to GitHub. Separate paragraphs with a blank line.
    ===================================================== */
 
-const journal = [
+const articles = [
   {
     date: "2026-12-02",
-    title: "First entry",
-    content: "This is where the journal starts.\n\nWrite as many paragraphs as you like. Leave a blank line between them."
+    title: "First article",
+    content: "This is where the articles start.\n\nWrite as many paragraphs as you like. Leave a blank line between them."
   }
 ];
 
@@ -269,15 +304,15 @@ function escapeHTML(str) {
     .replace(/"/g, "&quot;");
 }
 
-function renderJournal() {
-  const list = document.getElementById("journal-list");
+function renderArticles() {
+  const list = document.getElementById("articles-list");
 
-  if (journal.length === 0) {
-    list.innerHTML = '<p class="empty">No entries yet.</p>';
+  if (articles.length === 0) {
+    list.innerHTML = '<p class="empty">No articles yet.</p>';
     return;
   }
 
-  list.innerHTML = journal.map((e, i) => {
+  list.innerHTML = articles.map((e, i) => {
     const paras = e.content.split("\n\n").map(t => "<p>" + escapeHTML(t) + "</p>");
     const excerpt = escapeHTML(e.content.split("\n\n")[0]);
     return `
@@ -324,7 +359,7 @@ function renderReports() {
 /* ===== TABS ===== */
 
 function showView(name) {
-  if (!document.getElementById("view-" + name)) name = "journal";
+  if (!document.getElementById("view-" + name)) name = "articles";
 
   document.querySelectorAll(".view").forEach(v => v.classList.remove("active"));
   document.getElementById("view-" + name).classList.add("active");
@@ -337,12 +372,12 @@ function showView(name) {
 }
 
 function route() {
-  showView(location.hash.replace("#", "") || "journal");
+  showView(location.hash.replace("#", "") || "articles");
 }
 
 window.addEventListener("hashchange", route);
 
-renderJournal();
+renderArticles();
 renderReports();
 route();
 
